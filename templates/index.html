@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- react + react-dom + babel as you have -->
+  </head>
+  <body>
+    <div id="root">
+    </div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Ask Babel to compile JSX: add data-presets -->
+    <script
+      type="text/babel"
+      data-presets="env,react"
+      src="{% static 'index.jsx' %}?m={{ now|date:'U' }}"
+    ></script>
+  </body>
+</html>
